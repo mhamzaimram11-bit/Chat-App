@@ -1,0 +1,108 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  username     String
+  password     String
+  isOnline     Boolean  @default(false)
+  profileImage String? // optional avatar
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relationships
+  sentRequests     ConnectionRequest[] @relation("SentRequests")
+  receivedRequests ConnectionRequest[] @relation("ReceivedRequests")
+
+  oneToOneChats1 OneToOneChat[] @relation("ChatUser1")
+  oneToOneChats2 OneToOneChat[] @relation("ChatUser2")
+
+  messages     Message[]     @relation("SentMessages")
+  groupMembers GroupMember[]
+}
+
+model ConnectionRequest {
+  id         Int           @id @default(autoincrement())
+  senderId   Int
+  receiverId Int
+  status     RequestStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+
+  sender   User @relation("SentRequests", fields: [senderId], references: [id])
+  receiver User @relation("ReceivedRequests", fields: [receiverId], references: [id])
+
+  @@unique([senderId, receiverId]) // no duplicate requests
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model OneToOneChat {
+  id        Int      @id @default(autoincrement())
+  user1Id   Int
+  user2Id   Int
+  createdAt DateTime @default(now())
+
+  user1 User @relation("ChatUser1", fields: [user1Id], references: [id])
+  user2 User @relation("ChatUser2", fields: [user2Id], references: [id])
+
+  messages Message[]
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  content   String? // optional if file only
+  mediaUrl  String? // file/image
+  senderId  Int
+  chatId    Int? // for 1-to-1 chat
+  groupId   Int? // for group chat
+  createdAt DateTime @default(now())
+
+  sender User          @relation("SentMessages", fields: [senderId], references: [id])
+  chat   OneToOneChat? @relation(fields: [chatId], references: [id])
+  group  Group?        @relation(fields: [groupId], references: [id])
+}
+
+model Group {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdBy Int // admin userId
+  createdAt DateTime @default(now())
+
+  messages Message[]
+  members  GroupMember[]
+}
+
+model GroupMember {
+  id      Int       @id @default(autoincrement())
+  userId  Int
+  groupId Int
+  role    GroupRole @default(MEMBER)
+
+  user  User  @relation(fields: [userId], references: [id])
+  group Group @relation(fields: [groupId], references: [id])
+
+  @@unique([userId, groupId])
+}
+
+enum GroupRole {
+  ADMIN
+  MEMBER
+}
