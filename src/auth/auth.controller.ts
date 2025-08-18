@@ -1,15 +1,19 @@
-import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
-
+import { SignupDto } from './Dto/signup.dto';
+import { LoginDto } from './Dto/login.dto';
 @Controller('auth')
 export class AuthController {
- constructor(private readonly authService: AuthService) {}
+  constructor(private authService: AuthService) {}
 
-@Post('signup')
-@UsePipes(new ValidationPipe({ whitelist: true }))
-login(@Body()body){
-    return this.authService.signup(body);
-    
-}
+  @Post('signup')
+  signup(@Body() dto: SignupDto) {
+    return this.authService.signup(dto);
+  }
 
+  @Post('login')
+  login(@Body() dto: LoginDto) {
+    return this.authService.login(dto);
+  }
 }
+ 
