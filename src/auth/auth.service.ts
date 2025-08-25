@@ -19,7 +19,7 @@ export class AuthService {
   ) {}
 
   async signup(dto: SignupDto) {
-    const { email, password, username } = dto;
+    const { email, password, username, profileImage } = dto;
     const exisingUser = await this.prisma.user.findUnique({ where: { email } });
 
     if (exisingUser) {
@@ -32,6 +32,7 @@ export class AuthService {
         username,
         email,
         password: hash,
+        profileImage
       },
     });
     const { token } = await this.signToken(user.id, user.email);

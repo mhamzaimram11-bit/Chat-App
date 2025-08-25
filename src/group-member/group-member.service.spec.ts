@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { GroupMemberService } from './group-member.service';
+import { GroupChatService} from './group-member.service';
 
 describe('GroupMemberService', () => {
-  let service: GroupMemberService;
+  let service: GroupChatService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [GroupMemberService],
+      providers: [GroupChatService],
     }).compile();
 
-    service = module.get<GroupMemberService>(GroupMemberService);
+    service = module.get<GroupChatService>(GroupChatService);
   });
 
   it('should be defined', () => {

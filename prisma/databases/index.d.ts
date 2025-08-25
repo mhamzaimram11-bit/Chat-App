@@ -5640,6 +5640,7 @@ export namespace Prisma {
     name: string | null
     createdBy: number | null
     createdAt: Date | null
+    groupImage: string | null
   }
 
   export type GroupMaxAggregateOutputType = {
@@ -5647,6 +5648,7 @@ export namespace Prisma {
     name: string | null
     createdBy: number | null
     createdAt: Date | null
+    groupImage: string | null
   }
 
   export type GroupCountAggregateOutputType = {
@@ -5654,6 +5656,7 @@ export namespace Prisma {
     name: number
     createdBy: number
     createdAt: number
+    groupImage: number
     _all: number
   }
 
@@ -5673,6 +5676,7 @@ export namespace Prisma {
     name?: true
     createdBy?: true
     createdAt?: true
+    groupImage?: true
   }
 
   export type GroupMaxAggregateInputType = {
@@ -5680,6 +5684,7 @@ export namespace Prisma {
     name?: true
     createdBy?: true
     createdAt?: true
+    groupImage?: true
   }
 
   export type GroupCountAggregateInputType = {
@@ -5687,6 +5692,7 @@ export namespace Prisma {
     name?: true
     createdBy?: true
     createdAt?: true
+    groupImage?: true
     _all?: true
   }
 
@@ -5781,6 +5787,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt: Date
+    groupImage: string | null
     _count: GroupCountAggregateOutputType | null
     _avg: GroupAvgAggregateOutputType | null
     _sum: GroupSumAggregateOutputType | null
@@ -5807,6 +5814,7 @@ export namespace Prisma {
     name?: boolean
     createdBy?: boolean
     createdAt?: boolean
+    groupImage?: boolean
     messages?: boolean | Group$messagesArgs<ExtArgs>
     members?: boolean | Group$membersArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
@@ -5819,9 +5827,10 @@ export namespace Prisma {
     name?: boolean
     createdBy?: boolean
     createdAt?: boolean
+    groupImage?: boolean
   }
 
-  export type GroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdBy" | "createdAt", ExtArgs["result"]["group"]>
+  export type GroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdBy" | "createdAt" | "groupImage", ExtArgs["result"]["group"]>
   export type GroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | Group$messagesArgs<ExtArgs>
     members?: boolean | Group$membersArgs<ExtArgs>
@@ -5839,6 +5848,7 @@ export namespace Prisma {
       name: string
       createdBy: number
       createdAt: Date
+      groupImage: string | null
     }, ExtArgs["result"]["group"]>
     composites: {}
   }
@@ -6214,6 +6224,7 @@ export namespace Prisma {
     readonly name: FieldRef<"Group", 'String'>
     readonly createdBy: FieldRef<"Group", 'Int'>
     readonly createdAt: FieldRef<"Group", 'DateTime'>
+    readonly groupImage: FieldRef<"Group", 'String'>
   }
     
 
@@ -7653,7 +7664,8 @@ export namespace Prisma {
     id: 'id',
     name: 'name',
     createdBy: 'createdBy',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    groupImage: 'groupImage'
   };
 
   export type GroupScalarFieldEnum = (typeof GroupScalarFieldEnum)[keyof typeof GroupScalarFieldEnum]
@@ -7704,7 +7716,8 @@ export namespace Prisma {
 
 
   export const GroupOrderByRelevanceFieldEnum: {
-    name: 'name'
+    name: 'name',
+    groupImage: 'groupImage'
   };
 
   export type GroupOrderByRelevanceFieldEnum = (typeof GroupOrderByRelevanceFieldEnum)[keyof typeof GroupOrderByRelevanceFieldEnum]
@@ -7941,6 +7954,7 @@ export namespace Prisma {
 
   export type OneToOneChatWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    user1Id_user2Id?: OneToOneChatUser1IdUser2IdCompoundUniqueInput
     AND?: OneToOneChatWhereInput | OneToOneChatWhereInput[]
     OR?: OneToOneChatWhereInput[]
     NOT?: OneToOneChatWhereInput | OneToOneChatWhereInput[]
@@ -7950,7 +7964,7 @@ export namespace Prisma {
     user1?: XOR<UserScalarRelationFilter, UserWhereInput>
     user2?: XOR<UserScalarRelationFilter, UserWhereInput>
     messages?: MessageListRelationFilter
-  }, "id">
+  }, "id" | "user1Id_user2Id">
 
   export type OneToOneChatOrderByWithAggregationInput = {
     id?: SortOrder
@@ -8056,6 +8070,7 @@ export namespace Prisma {
     name?: StringFilter<"Group"> | string
     createdBy?: IntFilter<"Group"> | number
     createdAt?: DateTimeFilter<"Group"> | Date | string
+    groupImage?: StringNullableFilter<"Group"> | string | null
     messages?: MessageListRelationFilter
     members?: GroupMemberListRelationFilter
   }
@@ -8065,6 +8080,7 @@ export namespace Prisma {
     name?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
+    groupImage?: SortOrderInput | SortOrder
     messages?: MessageOrderByRelationAggregateInput
     members?: GroupMemberOrderByRelationAggregateInput
     _relevance?: GroupOrderByRelevanceInput
@@ -8078,6 +8094,7 @@ export namespace Prisma {
     name?: StringFilter<"Group"> | string
     createdBy?: IntFilter<"Group"> | number
     createdAt?: DateTimeFilter<"Group"> | Date | string
+    groupImage?: StringNullableFilter<"Group"> | string | null
     messages?: MessageListRelationFilter
     members?: GroupMemberListRelationFilter
   }, "id">
@@ -8087,6 +8104,7 @@ export namespace Prisma {
     name?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
+    groupImage?: SortOrderInput | SortOrder
     _count?: GroupCountOrderByAggregateInput
     _avg?: GroupAvgOrderByAggregateInput
     _max?: GroupMaxOrderByAggregateInput
@@ -8102,6 +8120,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Group"> | string
     createdBy?: IntWithAggregatesFilter<"Group"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Group"> | Date | string
+    groupImage?: StringNullableWithAggregatesFilter<"Group"> | string | null
   }
 
   export type GroupMemberWhereInput = {
@@ -8425,6 +8444,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
     messages?: MessageCreateNestedManyWithoutGroupInput
     members?: GroupMemberCreateNestedManyWithoutGroupInput
   }
@@ -8434,6 +8454,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutGroupInput
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   }
@@ -8442,6 +8463,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUpdateManyWithoutGroupNestedInput
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
   }
@@ -8451,6 +8473,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutGroupNestedInput
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   }
@@ -8460,12 +8483,14 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
   }
 
   export type GroupUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type GroupUncheckedUpdateManyInput = {
@@ -8473,6 +8498,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type GroupMemberCreateInput = {
@@ -8805,6 +8831,11 @@ export namespace Prisma {
     _max?: NestedEnumRequestStatusFilter<$PrismaModel>
   }
 
+  export type OneToOneChatUser1IdUser2IdCompoundUniqueInput = {
+    user1Id: number
+    user2Id: number
+  }
+
   export type OneToOneChatCountOrderByAggregateInput = {
     id?: SortOrder
     user1Id?: SortOrder
@@ -8936,6 +8967,7 @@ export namespace Prisma {
     name?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
+    groupImage?: SortOrder
   }
 
   export type GroupAvgOrderByAggregateInput = {
@@ -8948,6 +8980,7 @@ export namespace Prisma {
     name?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
+    groupImage?: SortOrder
   }
 
   export type GroupMinOrderByAggregateInput = {
@@ -8955,6 +8988,7 @@ export namespace Prisma {
     name?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
+    groupImage?: SortOrder
   }
 
   export type GroupSumOrderByAggregateInput = {
@@ -10477,6 +10511,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
   }
 
@@ -10485,6 +10520,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
   }
 
@@ -10574,6 +10610,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
   }
 
@@ -10582,6 +10619,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
   }
 
@@ -10705,6 +10743,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
     messages?: MessageCreateNestedManyWithoutGroupInput
   }
 
@@ -10713,6 +10752,7 @@ export namespace Prisma {
     name: string
     createdBy: number
     createdAt?: Date | string
+    groupImage?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutGroupInput
   }
 
@@ -10778,6 +10818,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUpdateManyWithoutGroupNestedInput
   }
 
@@ -10786,6 +10827,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdBy?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupImage?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutGroupNestedInput
   }
 

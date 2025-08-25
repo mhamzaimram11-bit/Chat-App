@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 
 export class SignupDto {
   @IsNotEmpty()
@@ -12,4 +12,8 @@ export class SignupDto {
   @MaxLength(12)
   @IsNotEmpty()
   password: string;
+
+  @IsOptional()
+    @IsString()
+  profileImage?: string
 }

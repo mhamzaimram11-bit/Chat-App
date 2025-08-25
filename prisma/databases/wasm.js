@@ -160,7 +160,8 @@ exports.Prisma.GroupScalarFieldEnum = {
   id: 'id',
   name: 'name',
   createdBy: 'createdBy',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  groupImage: 'groupImage'
 };
 
 exports.Prisma.GroupMemberScalarFieldEnum = {
@@ -193,7 +194,8 @@ exports.Prisma.MessageOrderByRelevanceFieldEnum = {
 };
 
 exports.Prisma.GroupOrderByRelevanceFieldEnum = {
-  name: 'name'
+  name: 'name',
+  groupImage: 'groupImage'
 };
 exports.RequestStatus = exports.$Enums.RequestStatus = {
   PENDING: 'PENDING',

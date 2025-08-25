@@ -50,7 +50,10 @@ export class ConnectionRequestService {
     });
 
     if (!request) throw new NotFoundException(messages.REQUEST_NOT_FOUND);
-    if (request.receiverId !== userId)
+    if (
+      request.receiverId !== userId
+      //&& request.senderId !== userId
+    )
       throw new ForbiddenException(messages.CONNECTION_NOT_EXISTS);
 
     const data = await this.prisma.connectionRequest.update({

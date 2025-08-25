@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { GroupMemberController } from './group-member.controller';
+import { GroupChatController } from './group-member.controller';
 
 describe('GroupMemberController', () => {
-  let controller: GroupMemberController;
+  let controller: GroupChatController;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      controllers: [GroupMemberController],
+      controllers: [GroupChatController],
     }).compile();
 
-    controller = module.get<GroupMemberController>(GroupMemberController);
+    controller = module.get<GroupChatController>(GroupChatController);
   });
 
   it('should be defined', () => {

@@ -1,12 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
+  output   = "./databases"
 }
 
 datasource db {
@@ -24,7 +18,7 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  // Relationships
+  //                                      Relationships
   sentRequests     ConnectionRequest[] @relation("SentRequests")
   receivedRequests ConnectionRequest[] @relation("ReceivedRequests")
 
@@ -39,13 +33,13 @@ model ConnectionRequest {
   id         Int           @id @default(autoincrement())
   senderId   Int
   receiverId Int
-  status     RequestStatus @default(PENDING)
+  status     RequestStatus @default(PENDING) // ✅ request state enforced
   createdAt  DateTime      @default(now())
 
   sender   User @relation("SentRequests", fields: [senderId], references: [id])
   receiver User @relation("ReceivedRequests", fields: [receiverId], references: [id])
 
-  @@unique([senderId, receiverId]) // no duplicate requests
+  @@unique([senderId, receiverId]) // ✅ prevents duplicate requests
 }
 
 enum RequestStatus {
@@ -64,30 +58,32 @@ model OneToOneChat {
   user2 User @relation("ChatUser2", fields: [user2Id], references: [id])
 
   messages Message[]
+
+  @@unique([user1Id, user2Id])
 }
 
 model Message {
   id        Int      @id @default(autoincrement())
-  content   String? // optional if file only
-  mediaUrl  String? // file/image
+  content   String?
+  mediaUrl  String?
   senderId  Int
-  chatId    Int? // for 1-to-1 chat
-  groupId   Int? // for group chat
+  chatId    Int?
+  groupId   Int?
   createdAt DateTime @default(now())
 
-  sender User          @relation("SentMessages", fields: [senderId], references: [id])
-  chat   OneToOneChat? @relation(fields: [chatId], references: [id])
-  group  Group?        @relation(fields: [groupId], references: [id])
+  sender User          @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  chat   OneToOneChat? @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  group  Group?        @relation(fields: [groupId], references: [id], onDelete: Cascade)
 }
 
 model Group {
-  id        Int      @id @default(autoincrement())
-  name      String
-  createdBy Int // admin userId
-  createdAt DateTime @default(now())
-
-  messages Message[]
-  members  GroupMember[]
+  id         Int           @id @default(autoincrement())
+  name       String
+  createdBy  Int // admin userId
+  createdAt  DateTime      @default(now())
+  groupImage String?
+  messages   Message[]
+  members    GroupMember[]
 }
 
 model GroupMember {
@@ -96,8 +92,8 @@ model GroupMember {
   groupId Int
   role    GroupRole @default(MEMBER)
 
-  user  User  @relation(fields: [userId], references: [id])
-  group Group @relation(fields: [groupId], references: [id])
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
   @@unique([userId, groupId])
 }

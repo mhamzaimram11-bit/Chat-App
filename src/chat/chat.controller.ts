@@ -10,7 +10,7 @@ export class ChatController {
 
   @Post('start/:receiverId')
   startChat(@Req() req, @Param('receiverId') receiverId: number) {
-    return this.singleChatService.startChat(req.user.userId, +receiverId);
+    return this.singleChatService.startChat(req.user.id, +receiverId);
   }
 
   @Post('message/:chatId')
@@ -19,7 +19,7 @@ export class ChatController {
     @Param('chatId') chatId: number,
     @Body() dto: CreateMessageDto,
   ) {
-    return this.singleChatService.sendMessage(req.user.userId, +chatId, dto);
+    return this.singleChatService.sendMessage(req.user.id, +chatId, dto);
   }
 
   @Get('messages/:chatId')
